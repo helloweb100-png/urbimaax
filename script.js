@@ -5,7 +5,7 @@
 "use strict";
 
 /* Número de WhatsApp: único lugar donde vive (formato internacional sin +). */
-const WHATSAPP_NUMERO = "522292223701";
+const WHATSAPP_NUMERO = "522299502770";
 
 const root = document.documentElement;
 root.classList.add("js");
