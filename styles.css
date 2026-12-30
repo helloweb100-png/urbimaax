@@ -221,7 +221,7 @@ svg{display:block}
 .mani-g{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
 .mani-box{padding:8px 0}
 .mani-box .lbl{display:block;margin-bottom:22px}
-.mani-tx{font:700 clamp(1.9rem,5.6vw,4.4rem)/1.08 var(--f-t);letter-spacing:-.03em;color:var(--texto);max-width:22ch}
+.mani-tx{font:700 clamp(1.9rem,min(5.6vw,8svh),4.4rem)/1.08 var(--f-t);letter-spacing:-.03em;color:var(--texto);max-width:22ch}
 .mani-tx .wd{transition:opacity .2s linear}
 .js .mani-tx .wd{opacity:.16}
 .mani-tx .wd.k{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
