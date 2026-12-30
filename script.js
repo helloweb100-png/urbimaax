@@ -612,6 +612,72 @@ safe(() => {
   })();
 });
 
+/* ---------- Galería de trabajos: filtros, "ver más" y foto ampliada ---------- */
+safe(() => {
+  const g = $("#gal-g");
+  if (!g) return;
+  const items = $$(".gal-i", g), btns = $$(".gal-b"), more = $("#gal-more");
+  const lb = $("#lb"), lbImg = $("#lb-img"), lbCap = $("#lb-c");
+  const LIM = 12;
+  let cat = "todos", all = false, vis = [], cur = 0, back = null;
+
+  const render = () => {
+    const match = items.filter((a) => cat === "todos" || a.dataset.c === cat);
+    vis = all ? match : match.slice(0, LIM);
+    items.forEach((a) => { a.hidden = !vis.includes(a); });
+    if (more) {
+      more.hidden = vis.length >= match.length;
+      const n = $("b", more);
+      if (n) n.textContent = String(match.length - vis.length);
+    }
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === cat)));
+  };
+  btns.forEach((b) => b.addEventListener("click", () => { cat = b.dataset.c; all = false; render(); }));
+  if (more) more.addEventListener("click", () => { all = true; render(); });
+  render();
+
+  if (!lb || !lbImg) return;
+  const show = (i) => {
+    cur = (i + vis.length) % vis.length;
+    const a = vis[cur], im = $("img", a);
+    lbImg.src = a.getAttribute("href");
+    lbImg.alt = im ? im.alt : "";
+    if (lbCap) lbCap.textContent = (cur + 1) + " / " + vis.length;
+  };
+  const openLb = (a) => {
+    back = a;
+    show(vis.indexOf(a));
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    $(".lb-x", lb).focus();
+  };
+  const closeLb = () => {
+    lb.hidden = true;
+    lbImg.removeAttribute("src");
+    document.body.style.overflow = "";
+    if (back) back.focus();
+  };
+  items.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openLb(a); }));
+  $(".lb-x", lb).addEventListener("click", closeLb);
+  $(".lb-p", lb).addEventListener("click", () => show(cur - 1));
+  $(".lb-n", lb).addEventListener("click", () => show(cur + 1));
+  lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+  addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeLb();
+    else if (e.key === "ArrowLeft") show(cur - 1);
+    else if (e.key === "ArrowRight") show(cur + 1);
+  });
+  let x0 = null;
+  lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+});
+
 /* Primer cuadro de scroll: estados iniciales */
 requestTick();
 addEventListener("load", requestTick);

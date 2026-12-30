@@ -281,6 +281,39 @@ svg{display:block}
   .cat-g{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
+/* ---------- S3c TRABAJOS (galería de fotos) ---------- */
+.gal{background:var(--papel-2);padding:var(--sp) 0}
+.gal-f{display:none;gap:8px;overflow-x:auto;margin:24px -20px 0;padding:4px 20px 8px;scrollbar-width:none}
+.js .gal-f{display:flex}
+.gal-f::-webkit-scrollbar{display:none}
+.gal-b{flex:none;min-height:44px;padding:8px 18px;border-radius:999px;border:var(--borde);background:#fff;color:var(--violeta);font:700 .9rem/1.2 var(--f-b);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.gal-b:hover{box-shadow:0 10px 24px -12px rgba(90,45,145,.6)}
+.gal-b[aria-pressed="true"]{background:linear-gradient(120deg,#5A2D91,#7B3FE4 48%,#08AFC5);border-color:transparent;color:#fff}
+.gal-g{columns:2;column-gap:12px;margin-top:20px}
+.gal-i{display:block;margin:0 0 12px;border-radius:16px;overflow:clip;background:var(--papel);break-inside:avoid;cursor:zoom-in;box-shadow:0 14px 24px -16px rgba(90,45,145,.45)}
+.gal-i img{display:block;width:100%;height:auto;transition:transform .5s var(--ease)}
+.gal-i:hover img{transform:scale(1.04)}
+.gal-m{text-align:center;margin-top:28px}
+@media (min-width:700px){
+  .gal-f{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
+  .gal-g{columns:3;column-gap:16px}
+  .gal-i{margin-bottom:16px}
+}
+@media (min-width:1024px){
+  .gal-g{columns:4}
+}
+
+/* Foto ampliada de la galería */
+.lb{position:fixed;inset:0;z-index:1600;display:grid;place-items:center;padding:60px 12px 64px;background:rgba(15,7,32,.94)}
+.lb img{display:block;max-width:100%;max-height:calc(100vh - 124px);max-height:calc(100dvh - 124px);width:auto;height:auto;border-radius:12px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.lb button{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;font:700 1.5rem/1 var(--f-b);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lb button:hover{background:rgba(255,255,255,.28)}
+.lb-x{top:12px;right:12px}
+.lb-p,.lb-n{top:50%;translate:0 -50%}
+.lb-p{left:8px}
+.lb-n{right:8px}
+.lb-c{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:500 .72rem/1 var(--f-m);letter-spacing:.16em;color:var(--claro-suave)}
+
 /* ---------- S4 PROCESO ---------- */
 .proc{position:relative;background:var(--tinta);color:var(--claro);padding-bottom:var(--sp)}
 .proc-g{display:grid;gap:10px}
